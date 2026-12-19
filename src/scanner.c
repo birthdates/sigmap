@@ -413,7 +413,11 @@ int sigmap_scan(const char *root_path, ScanReport *out, char *err_buf, size_t er
     }
 
     char resolved[SIGMAP_MAX_PATH];
-    if (!realpath(root_path, resolved)) {
+    char *rp = realpath(root_path, NULL);
+    if (rp) {
+        snprintf(resolved, sizeof(resolved), "%s", rp);
+        free(rp);
+    } else {
         snprintf(resolved, sizeof(resolved), "%s", root_path);
     }
     snprintf(out->root_path, sizeof(out->root_path), "%s", resolved);
