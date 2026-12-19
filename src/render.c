@@ -195,7 +195,7 @@ int sigmap_tui_run(ScanReport *r, AppState *st, const char *state_path) {
     bool show_help = false;
     bool searching = false;
     char search[64] = {0};
-    char status[64] = "ready";
+    char status[160] = "ready";
 
     while (1) {
         int rows, cols;
