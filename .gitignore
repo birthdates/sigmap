@@ -1,0 +1,19 @@
+# Build outputs
+sigmap
+test_sigmap
+*.o
+*.a
+*.so
+*.dylib
+*.out
+build/
+dist/
+
+# State & caches
+.sigmap_state.conf
+*.tmp
+.DS_Store
+
+# Editor dirs
+.vscode/
+.idea/
